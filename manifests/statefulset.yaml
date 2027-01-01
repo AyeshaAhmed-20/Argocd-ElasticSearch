@@ -6,7 +6,7 @@ metadata:
 spec:
   serviceName: es-cluster
   replicas: 2
-   selector:
+  selector:
     matchLabels:
       app: es-cluster
   template:
@@ -33,9 +33,9 @@ spec:
                 fieldRef:
                   fieldPath: metadata.name
             - name: discovery.seed_hosts
-              value: es-cluster-0.es-cluster,es-cluster-1.es-cluster
+              value: "es-cluster-0.es-cluster,es-cluster-1.es-cluster"
             - name: cluster.initial_master_nodes
-              value: es-cluster-0,es-cluster-1
+              value: "es-cluster-0,es-cluster-1"
             - name: network.host
               value: "0.0.0.0"
             - name: ES_JAVA_OPTS
